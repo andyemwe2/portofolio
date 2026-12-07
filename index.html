@@ -3,7 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ahmad Rafif Fairuz Rizziqin | Fullstack Software Engineer</title>
+    <title>Ahmad Rafif Fairuz Rizziqin | Senior Fullstack & Backend Engineer</title>
+    <meta name="description" content="Senior Fullstack & Backend Software Engineer with 9+ years of experience in PHP, Java Spring Boot, Node.js, AWS, and Azure. Building mission-critical systems across Singapore and Indonesia.">
+    
+    <!-- Social / Link Preview (WhatsApp, LinkedIn, Slack) -->
+    <meta property="og:title" content="Ahmad Rafif Fairuz Rizziqin | Senior Fullstack Software Engineer">
+    <meta property="og:description" content="9+ years building enterprise port, parking, and government systems with PHP, Java Spring Boot, Node.js, AWS, and Azure.">
+    <meta property="og:type" content="website">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -16,6 +23,7 @@
             --text-secondary: #94a3b8;
             --accent: #38bdf8;
             --accent-hover: #0284c7;
+            --success: #22c55e;
             --border: #334155;
         }
 
@@ -55,7 +63,7 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(15, 23, 42, 0.85);
+            background: rgba(15, 23, 42, 0.9);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border);
         }
@@ -67,6 +75,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            position: relative;
         }
 
         .logo {
@@ -93,6 +102,18 @@
 
         .nav-links a:hover {
             color: var(--accent);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 0.4rem 0.65rem;
+            border-radius: 0.4rem;
+            cursor: pointer;
+            font-size: 1.1rem;
+            line-height: 1;
         }
 
         /* Container */
@@ -128,11 +149,13 @@
 
         /* Hero Section */
         .hero {
-            padding: 5.5rem 0 4.5rem;
+            padding: 5rem 0 4rem;
         }
 
         .badge {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
             background: rgba(56, 189, 248, 0.1);
             color: var(--accent);
             border: 1px solid rgba(56, 189, 248, 0.3);
@@ -143,6 +166,14 @@
             margin-bottom: 1.25rem;
         }
 
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--success);
+        }
+
         .hero h1 {
             font-size: clamp(2rem, 5vw, 3.2rem);
             font-weight: 700;
@@ -151,14 +182,14 @@
         }
 
         .hero h2 {
-            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            font-size: clamp(1.1rem, 3vw, 1.45rem);
             color: var(--accent);
             font-weight: 500;
             margin-bottom: 1.5rem;
         }
 
         .hero p {
-            max-width: 680px;
+            max-width: 700px;
             color: var(--text-secondary);
             font-size: 1.05rem;
             margin-bottom: 2rem;
@@ -167,27 +198,32 @@
         .cta-group {
             display: flex;
             flex-wrap: wrap;
-            gap: 1rem;
+            gap: 0.85rem;
+            margin-bottom: 3rem;
         }
 
         .btn {
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            padding: 0.75rem 1.5rem;
+            padding: 0.75rem 1.4rem;
             border-radius: 0.5rem;
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
+            cursor: pointer;
+            font-family: inherit;
             transition: all 0.2s;
         }
 
         .btn-primary {
             background: var(--accent);
             color: #0f172a;
+            border: 1px solid var(--accent);
         }
 
         .btn-primary:hover {
             background: #7dd3fc;
+            border-color: #7dd3fc;
             color: #0f172a;
         }
 
@@ -200,6 +236,33 @@
         .btn-outline:hover {
             border-color: var(--accent);
             color: var(--accent);
+        }
+
+        /* HR Quick-Scan Highlights */
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .highlight-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 0.65rem;
+            padding: 1.1rem 1.25rem;
+        }
+
+        .highlight-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .highlight-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
         }
 
         /* Skills Grid */
@@ -301,18 +364,23 @@
         .project-box h4 {
             font-size: 1rem;
             color: #e2e8f0;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.6rem;
         }
 
         .exp-list {
             padding-left: 1.2rem;
             color: var(--text-secondary);
             font-size: 0.95rem;
-            margin-bottom: 0.85rem;
+            margin-bottom: 0.9rem;
         }
 
         .exp-list li {
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .exp-list strong {
+            color: var(--text-primary);
+            font-weight: 600;
         }
 
         /* Education & Certs */
@@ -320,6 +388,29 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 1.5rem;
+        }
+
+        .edu-item {
+            margin-bottom: 1.25rem;
+        }
+
+        .edu-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .edu-school {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .edu-degree {
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        .edu-year {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
         }
 
         .cert-list {
@@ -366,6 +457,12 @@
             display: flex;
             flex-direction: column;
             gap: 0.35rem;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .contact-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
         }
 
         .contact-label {
@@ -379,7 +476,7 @@
         .contact-value {
             font-weight: 600;
             color: var(--text-primary);
-            word-break: break-all;
+            word-break: break-word;
         }
 
         footer {
@@ -390,15 +487,76 @@
             border-top: 1px solid var(--border);
         }
 
+        /* Mobile Navigation */
         @media (max-width: 640px) {
+            .menu-toggle {
+                display: block;
+            }
+
             .nav-links {
                 display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #0f172a;
+                border-bottom: 1px solid var(--border);
+                padding: 1rem 1.5rem;
+                gap: 1rem;
             }
+
+            .nav-links.active {
+                display: flex;
+            }
+
             .hero {
                 padding: 3.5rem 0 3rem;
             }
+
             section {
                 padding: 3rem 0;
+            }
+        }
+
+        /* Print / Save as PDF Resume Styling */
+        @media print {
+            body {
+                background: #ffffff;
+                color: #111827;
+                font-size: 11pt;
+            }
+
+            header, .cta-group, footer {
+                display: none !important;
+            }
+
+            section {
+                padding: 1.2rem 0;
+                border-bottom: 1px solid #e5e7eb;
+                page-break-inside: avoid;
+            }
+
+            .hero {
+                padding-top: 0;
+            }
+
+            .badge, .card, .exp-item, .highlight-box, .contact-card, .tag, .exp-date {
+                background: #ffffff !important;
+                border-color: #d1d5db !important;
+                color: #111827 !important;
+            }
+
+            .hero h2, .exp-company, .edu-degree, .cert-year, .section-title::before, a {
+                color: #0369a1 !important;
+            }
+
+            .hero p, .exp-list, .highlight-label, .cert-list li, .contact-label, .edu-year {
+                color: #374151 !important;
+            }
+
+            .exp-list strong, .exp-role, .card h3, .project-box h4, .edu-school, .contact-value, .highlight-value {
+                color: #111827 !important;
             }
         }
     </style>
@@ -408,7 +566,8 @@
     <header>
         <div class="nav-container">
             <a href="#" class="logo">rafif<span>.web.id</span></a>
-            <nav class="nav-links">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+            <nav class="nav-links" id="navLinks">
                 <a href="#skills">Skills</a>
                 <a href="#experience">Experience</a>
                 <a href="#credentials">Education & Certs</a>
@@ -420,16 +579,38 @@
     <main class="container">
         <!-- HERO -->
         <section class="hero">
-            <div class="badge">Fullstack & Backend Engineer • 9+ Years Experience</div>
+            <div class="badge">
+                <span class="status-dot"></span>
+                Open to Opportunities • 9+ Years Experience
+            </div>
             <h1>Ahmad Rafif Fairuz Rizziqin</h1>
-            <h2>PHP • Java Spring Boot • Node.js</h2>
+            <h2>Senior Fullstack & Backend Engineer — PHP • Java Spring Boot • Node.js</h2>
             <p>
-                Software Engineer with over 9 years of experience building and maintaining scalable enterprise applications—from daily port and parking systems in Singapore to government trade licensing platforms in Indonesia. Focused on backend architecture, cloud integration, and production reliability.
+                Results-driven Software Engineer with over 9 years of experience architecting, scaling, and maintaining high-availability enterprise applications—from daily port and parking systems in Singapore to national trade licensing platforms in Indonesia. Specialized in backend architecture, cloud integration, and rapid production incident resolution.
             </p>
             <div class="cta-group">
                 <a href="mailto:rafifarfr@gmail.com" class="btn btn-primary">Email Me</a>
-                <a href="https://wa.me/6282257728348" target="_blank" class="btn btn-outline">WhatsApp (+62 822-5772-8348)</a>
-                <a href="#experience" class="btn btn-outline">View Experience</a>
+                <button type="button" onclick="window.print()" class="btn btn-outline">Save / Print PDF CV</button>
+                <a href="https://wa.me/6282257728348" target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp</a>
+            </div>
+
+            <div class="highlights-grid">
+                <div class="highlight-box">
+                    <div class="highlight-value">9+ Years</div>
+                    <div class="highlight-label">Production Software Engineering</div>
+                </div>
+                <div class="highlight-box">
+                    <div class="highlight-value">SG & ID</div>
+                    <div class="highlight-label">Cross-Border Enterprise Systems</div>
+                </div>
+                <div class="highlight-box">
+                    <div class="highlight-value">Fullstack</div>
+                    <div class="highlight-label">PHP, Java Spring Boot & Node.js</div>
+                </div>
+                <div class="highlight-box">
+                    <div class="highlight-value">Cloud & Ops</div>
+                    <div class="highlight-label">AWS, Azure, Docker & CI/CD</div>
+                </div>
             </div>
         </section>
 
@@ -493,7 +674,7 @@
                 <div class="exp-item">
                     <div class="exp-header">
                         <div>
-                            <div class="exp-role">Full Time Programmer</div>
+                            <div class="exp-role">Full Time Programmer (Fullstack & Team Lead)</div>
                             <div class="exp-company">PT Multi Guna Gemilang</div>
                         </div>
                         <div class="exp-date">Aug 2021 – Present</div>
@@ -502,8 +683,8 @@
                     <div class="project-box">
                         <h4>🚢 Singapore Port Applications</h4>
                         <ul class="exp-list">
-                            <li>Developed and maintained mission-critical port applications used daily in Singapore.</li>
-                            <li>Resolved production incidents, executed hotfix deployments, and led root cause analysis (RCA) with cross-border teams.</li>
+                            <li><strong>Mission-Critical Operations:</strong> Developed and maintained high-availability port applications supporting daily logistics operations in Singapore.</li>
+                            <li><strong>Incident & RCA Leadership:</strong> Resolved critical production incidents, executed zero-downtime hotfix deployments, and led Root Cause Analysis (RCA) with cross-border teams.</li>
                         </ul>
                         <div class="tag-list">
                             <span class="tag">Node.js</span>
@@ -519,8 +700,8 @@
                     <div class="project-box">
                         <h4>🅿️ Singapore Parking System</h4>
                         <ul class="exp-list">
-                            <li>Led the engineering team to meet tight project deadlines while maintaining high production stability.</li>
-                            <li>Resolved critical post-deployment bugs, coordinated hotfixes, and leveraged AI tools for faster troubleshooting.</li>
+                            <li><strong>Engineering Leadership:</strong> Led the engineering team to deliver milestones under tight deadlines while safeguarding production stability.</li>
+                            <li><strong>Cloud & Data Pipelines:</strong> Resolved complex post-deployment defects, coordinated rapid hotfixes, and integrated Azure data workflows (ADF, Blob Storage, SFTP).</li>
                         </ul>
                         <div class="tag-list">
                             <span class="tag">Java Spring Boot</span>
@@ -542,8 +723,8 @@
                         <div class="exp-date">Jun 2016 – May 2021</div>
                     </div>
                     <ul class="exp-list">
-                        <li>Developed government web applications for trade licensing and business legality services.</li>
-                        <li>Handled production issue resolution, ongoing system maintenance, and regulatory feature enhancements.</li>
+                        <li><strong>Government Trade Platforms:</strong> Engineered and maintained public-sector web applications for national trade licensing and business legality services.</li>
+                        <li><strong>Compliance & Reliability:</strong> Managed production issue resolution, database optimization, and continuous regulatory feature enhancements.</li>
                     </ul>
                     <div class="tag-list">
                         <span class="tag">PHP CodeIgniter</span>
@@ -560,15 +741,15 @@
             <div class="two-col">
                 <div class="card">
                     <h3>🎓 Education</h3>
-                    <div style="margin-bottom: 1.25rem;">
-                        <div style="font-weight: 600; color: var(--text-primary);">Budi Luhur University</div>
-                        <div style="color: var(--accent); font-size: 0.9rem;">Bachelor's Degree in Informatics Engineering (IT)</div>
-                        <div class="mono" style="font-size: 0.82rem; color: var(--text-secondary);">2017 – 2021</div>
+                    <div class="edu-item">
+                        <div class="edu-school">Budi Luhur University</div>
+                        <div class="edu-degree">Bachelor's Degree in Informatics Engineering (IT)</div>
+                        <div class="mono edu-year">2017 – 2021</div>
                     </div>
-                    <div>
-                        <div style="font-weight: 600; color: var(--text-primary);">SMK Telkom Shandy Putra Malang</div>
-                        <div style="color: var(--accent); font-size: 0.9rem;">Computer & Network Engineering</div>
-                        <div class="mono" style="font-size: 0.82rem; color: var(--text-secondary);">2013 – 2016</div>
+                    <div class="edu-item">
+                        <div class="edu-school">SMK Telkom Shandy Putra Malang</div>
+                        <div class="edu-degree">Computer & Network Engineering</div>
+                        <div class="mono edu-year">2013 – 2016</div>
                     </div>
                 </div>
 
@@ -593,4 +774,45 @@
                 <a href="mailto:rafifarfr@gmail.com" class="contact-card">
                     <span class="contact-label">Email</span>
                     <span class="contact-value">rafifarfr@gmail.com</span>
-         
+                </a>
+                <a href="https://wa.me/6282257728348" target="_blank" rel="noopener noreferrer" class="contact-card">
+                    <span class="contact-label">WhatsApp</span>
+                    <span class="contact-value">+62 822-5772-8348</span>
+                </a>
+                <a href="https://linkedin.com/in/your-linkedin-username" target="_blank" rel="noopener noreferrer" class="contact-card">
+                    <span class="contact-label">LinkedIn</span>
+                    <span class="contact-value">linkedin.com/in/your-linkedin-username</span>
+                </a>
+                <a href="https://github.com/your-github-username" target="_blank" rel="noopener noreferrer" class="contact-card">
+                    <span class="contact-label">GitHub</span>
+                    <span class="contact-value">github.com/your-github-username</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Ahmad Rafif Fairuz Rizziqin. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('active');
+            menuToggle.setAttribute('aria-expanded', isOpen);
+            menuToggle.textContent = isOpen ? '✕' : '☰';
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.textContent = '☰';
+            });
+        });
+    </script>
+
+</body>
+</html>
